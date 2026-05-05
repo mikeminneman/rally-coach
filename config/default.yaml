@@ -1,0 +1,77 @@
+video:
+  segment_seconds: 15
+  sample_fps: 2
+  max_segments_to_send_to_openai: 12
+  always_send_first_segment: false
+  always_send_last_segment: true
+  generate_clips: false
+  adaptive_second_pass_enabled: true
+  second_pass_sample_fps: 4
+
+crops:
+  inputs_overlay:
+    x: 0.70
+    y: 0.68
+    w: 0.30
+    h: 0.32
+  top_progress_overlay:
+    x: 0.00
+    y: 0.00
+    w: 1.00
+    h: 0.18
+  road_view:
+    x: 0.00
+    y: 0.16
+    w: 1.00
+    h: 0.66
+  dashboard_overlay:
+    x: 0.55
+    y: 0.60
+    w: 0.45
+    h: 0.40
+
+analysis:
+  model: ${OPENAI_MODEL}
+  reasoning_effort: medium
+  temperature: 0.2
+  send_full_contact_sheet: true
+  send_input_overlay_sheet: true
+  send_progress_overlay_sheet: true
+  send_road_view_sheet: true
+  max_image_width: 1600
+  jpeg_quality: 85
+
+telemetry:
+  enabled: true
+  sample_fps: 1
+  hud_geometry:
+    cluster:
+      x: 590
+      y: 110
+      w: 350
+      h: 410
+    gear:
+      x: 760
+      y: 270
+      w: 105
+      h: 140
+    speed:
+      x: 735
+      y: 217
+      w: 140
+      h: 43
+    rpm_text:
+      x: 730
+      y: 397
+      w: 140
+      h: 55
+    color_bars:
+      x: 600
+      y: 130
+      w: 330
+      h: 370
+    steering_arc:
+      x: 675
+      y: 155
+      w: 235
+      h: 80

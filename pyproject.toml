@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rally-coach"
+version = "0.1.0"
+description = "Local CV intake pipeline and LLM coaching reports for Assetto Corsa Rally videos"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Mike Minneman" },
+]
+keywords = ["sim-racing", "rally", "computer-vision", "assetto-corsa", "openai"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "opencv-python>=4.9",
+  "numpy>=1.26",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "typer>=0.12",
+  "rich>=13.7",
+  "jinja2>=3.1",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "openai>=1.99",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rally-coach = "rally_coach.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["rally_coach"]
+force-include = { "config" = "config" }
